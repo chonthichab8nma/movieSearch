@@ -1,0 +1,102 @@
+body {
+    background: #1a1a1a;
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+/* ช่องค้นหา */
+.box-search {
+    display: flex;
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 5px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.box-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.box-search button {
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    margin-left: 5px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: #fff;
+}
+
+.box-search button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* --- Movie List Container --- */
+.movie-list {
+    display: flex;
+    align-items: end;
+    gap: 5px;
+    overflow: hidden;
+    height: 500px;
+    width: 800px;
+    position: relative;
+    background-color: white;
+    border-radius: 20px;
+    margin: auto;
+}
+
+/* --- Movie Item --- */
+.movie-item {
+    /* min-width: 150px; */
+    animation: slideItem 12s linear infinite;
+}
+
+.movie-item img {
+    width: 100px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    background-color: li;
+}
+
+.movie-item:hover {
+    transform: scale(1.05);
+}
+
+/* เคลื่อน container ทั้งหมดไปทางซ้ายเรื่อยๆ */
+@keyframes slideItem {
+    0% {
+        transform: translateX(100vw);
+        /* เริ่มนอกจอด้านขวา */
+    }
+
+    100% {
+        transform: translateX(-200px);
+        /* เลื่อนออกไปซ้าย */
+    }
+}
+
+/* ป้องกันสะดุดตอนวนลูป ถ้าอยากสวยสุด ให้ JS สร้างรายการซ้ำ */
