@@ -55,10 +55,8 @@ body {
 
 #movie-detail {
     background: rgba(255, 255, 255, 0.1);
-    /* background-color: rgb(230 36 36); */
-    backdrop-filter: blue(10px);
-    box-shadow: 0 4px 30px rgb(0 0 0 0.3);
-    /* border: 1px solid rgba(255, 255, 255, 0.2); */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
     border: 2px solid #ff69b4;
     color: white;
     padding: 20px;
@@ -68,17 +66,13 @@ body {
     min-height: 250px;
     text-align: left;
     box-shadow: 0 0 20px rgba(255, 105, 180, 0.6),
-        /* เงาสีชมพูสว่าง */
         0 4px 15px rgba(0, 0, 0, 0.4);
-    /* เงาสีดำเข้มกว่า */
-    /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); */
 }
 
 .detail-content {
     display: flex;
     gap: 25px;
     align-items: flex-start;
-    /* จัดให้เนื้อหาชิดด้านบน */
 }
 
 .detail-poster {
@@ -99,42 +93,45 @@ body {
     width: 100%;
     padding: 10px 0;
     overflow-x: scroll;
-    /* **สำคัญ:** ทำให้เลื่อนดูแนวนอนได้ */
-    /* ซ่อน Scrollbar บนบาง Browser */
     scrollbar-width: none;
-    /* Firefox */
 }
 
 #movie-track::-webkit-scrollbar {
     display: none;
-    /* Chrome, Safari */
 }
 
 /* --- Movie Item (โปสเตอร์แต่ละใบ) --- */
 .movie-item {
-    min-width: 120px;
+    /* min-width: 100px; **ขนาดใหม่: 100px** */
+    width: 100px;
     cursor: pointer;
     text-align: center;
     transition: transform 0.2s ease;
     flex-shrink: 0;
-    /* ป้องกันไม่ให้โปสเตอร์ถูกบีบ */
 }
 
 .movie-item img {
-    width: 120px;
-    /* ปรับให้ใหญ่ขึ้นเล็กน้อยเพื่อให้ดูดีขึ้น */
-    height: 180px;
-    object-fit: cover;
+    /* **ขนาดใหม่: 100x150px** */
+    width: 100px;
+    height: 150px;
+
+    object-fit: cover; /* ใช้ contain สำหรับรูปภาพสำรอง */
+    background-color: #333333; /* สีพื้นหลังสำหรับรูปสำรอง */
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .movie-item p {
     font-size: 0.9em;
-    height: 3em;
-    /* จำกัดความสูงของข้อความ */
+    height: 3.2em; /* รองรับ 2 บรรทัด */
     overflow: hidden;
     margin: 5px 0 0 0;
+    
+    /* โค้ดสำคัญสำหรับแสดงหลายบรรทัด */
+    display: -webkit-box; 
+    -webkit-line-clamp: 2; /* จำกัดสูงสุด 2 บรรทัด */
+    -webkit-box-orient: vertical;
+    white-space: normal;
 }
 
 .movie-item:hover {
