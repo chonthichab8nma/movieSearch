@@ -53,50 +53,90 @@ body {
     background: rgba(255, 255, 255, 0.4);
 }
 
-/* --- Movie List Container --- */
-.movie-list {
-    display: flex;
-    align-items: end;
-    gap: 5px;
-    overflow: hidden;
-    height: 500px;
-    width: 800px;
-    position: relative;
-    background-color: white;
+#movie-detail {
+    background: rgba(255, 255, 255, 0.1);
+    /* background-color: rgb(230 36 36); */
+    backdrop-filter: blue(10px);
+    box-shadow: 0 4px 30px rgb(0 0 0 0.3);
+    /* border: 1px solid rgba(255, 255, 255, 0.2); */
+    border: 2px solid #ff69b4;
+    color: white;
+    padding: 20px;
+    margin: 20px auto;
     border-radius: 20px;
-    margin: auto;
+    max-width: 900px;
+    min-height: 250px;
+    text-align: left;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6),
+        /* เงาสีชมพูสว่าง */
+        0 4px 15px rgba(0, 0, 0, 0.4);
+    /* เงาสีดำเข้มกว่า */
+    /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); */
 }
 
-/* --- Movie Item --- */
+.detail-content {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    /* จัดให้เนื้อหาชิดด้านบน */
+}
+
+.detail-poster {
+    width: 150px;
+    height: 225px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.detail-text h2 {
+    margin-top: 0;
+}
+
+/* --- Movie List Container (ลิสต์แนวนอน) --- */
+#movie-track {
+    display: flex;
+    gap: 25px;
+    width: 100%;
+    padding: 10px 0;
+    overflow-x: scroll;
+    /* **สำคัญ:** ทำให้เลื่อนดูแนวนอนได้ */
+    /* ซ่อน Scrollbar บนบาง Browser */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+#movie-track::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+}
+
+/* --- Movie Item (โปสเตอร์แต่ละใบ) --- */
 .movie-item {
-    /* min-width: 150px; */
-    animation: slideItem 12s linear infinite;
+    min-width: 120px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    /* ป้องกันไม่ให้โปสเตอร์ถูกบีบ */
 }
 
 .movie-item img {
-    width: 100px;
-    height: 150px;
+    width: 120px;
+    /* ปรับให้ใหญ่ขึ้นเล็กน้อยเพื่อให้ดูดีขึ้น */
+    height: 180px;
     object-fit: cover;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    background-color: li;
+}
+
+.movie-item p {
+    font-size: 0.9em;
+    height: 3em;
+    /* จำกัดความสูงของข้อความ */
+    overflow: hidden;
+    margin: 5px 0 0 0;
 }
 
 .movie-item:hover {
     transform: scale(1.05);
 }
-
-/* เคลื่อน container ทั้งหมดไปทางซ้ายเรื่อยๆ */
-@keyframes slideItem {
-    0% {
-        transform: translateX(100vw);
-        /* เริ่มนอกจอด้านขวา */
-    }
-
-    100% {
-        transform: translateX(-200px);
-        /* เลื่อนออกไปซ้าย */
-    }
-}
-
-/* ป้องกันสะดุดตอนวนลูป ถ้าอยากสวยสุด ให้ JS สร้างรายการซ้ำ */
